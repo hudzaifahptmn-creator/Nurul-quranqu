@@ -104,4 +104,11 @@ async function quranDoa(){let r=$('qdoa').value,o=$('qdoaOut');if(!r)return;o.te
 $('themeBtn').onclick=()=>put('nq_dark',document.body.classList.toggle('dark'));if(get('nq_dark'))document.body.classList.add('dark');
 {let p=get('nq_prefs');if(p){$('mode').value=p.m;$('arSize').value=p.a;$('trSize').value=p.t}let q=get('nq_prayer');if(q)for(let k in q)$(k).value=q[k]}
 </script>
+<script>
+const bukaSurah=openSurah,gambarDaftar=renderSurahs;
+function tampilDaftar(){$('surahList').classList.remove('hidden');$('reader').classList.add('hidden');$('backList').classList.add('hidden')}
+$('reader').insertAdjacentHTML('beforebegin','<button id="backList" class="secondary hidden" onclick="tampilDaftar()">Kembali ke daftar surah</button>');
+openSurah=function(n,go){$('surahList').classList.add('hidden');$('hits').innerHTML='';$('backList').classList.remove('hidden');const hasil=bukaSurah(n,go);$('backList').scrollIntoView();return hasil};
+$('surahSearch').addEventListener('input',tampilDaftar);
+</script>
 </body></html>
